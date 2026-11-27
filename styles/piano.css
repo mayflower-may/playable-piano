@@ -1,0 +1,310 @@
+#playable-piano-app .pp-body {
+  outline: none;
+  padding: 2px 0 4px;
+}
+
+#playable-piano-app .pp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 8px;
+}
+
+#playable-piano-app .pp-toolbar button {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+}
+
+#playable-piano-app .pp-pedal {
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  border: 1px solid #5a5348;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  opacity: 0.4;
+}
+
+#playable-piano-app .pp-pedal.on {
+  opacity: 1;
+  border-color: #c9a227;
+  color: #f0d878;
+  box-shadow: 0 0 6px rgba(201, 162, 39, 0.5);
+}
+
+#playable-piano-app .pp-hint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  opacity: 0.6;
+  text-align: right;
+}
+
+#playable-piano-app .pp-case {
+  background: #141414;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: inset 0 0 0 1px #2c2c2c;
+}
+
+/* --white-count must sit on the SAME element as --bg (custom properties inherit downward). */
+#playable-piano-app .pp-keyboard {
+  --bg: calc(100% / var(--white-count));
+  --sg: calc(var(--bg) * 0.58);
+  position: relative;
+  display: flex;
+  height: 165px;
+  padding: 0;
+  user-select: none;
+  touch-action: none;
+}
+
+#playable-piano-app .pp-key {
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: filter 50ms linear;
+}
+
+#playable-piano-app .pp-key span {
+  pointer-events: none;
+  font-size: 0.68rem;
+  line-height: 1;
+  padding-bottom: 8px;
+}
+
+#playable-piano-app .white {
+  flex: 1 1 0;
+  min-width: 0;
+  background: linear-gradient(#ffffff 0%, #f2f2f2 82%, #d8d8d8 100%);
+  border: 1px solid #262626;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  color: #8d8d8d;
+}
+
+#playable-piano-app .black {
+  position: absolute;
+  top: 0;
+  width: var(--sg);
+  height: 62%;
+  background: linear-gradient(#4a4a4a 0%, #1c1c1c 55%, #050505 100%);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.6);
+  color: #cfcfcf;
+  z-index: 2;
+}
+
+#playable-piano-app .black span {
+  font-size: 0.62rem;
+  padding-bottom: 6px;
+}
+
+#playable-piano-app .white.down {
+  background: linear-gradient(#e2e2e2 0%, #cfcfcf 100%);
+  filter: brightness(0.96);
+}
+
+#playable-piano-app .black.down {
+  background: linear-gradient(#6a6a6a 0%, #2a2a2a 100%);
+}
+
+/* Label modes */
+#playable-piano-app .pp-keyboard .note-label,
+#playable-piano-app .pp-keyboard .char { display: none; }
+#playable-piano-app .labels-char .char { display: block; }
+#playable-piano-app .labels-note .note-label { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  #playable-piano-app .pp-key { transition: none; }
+}
+/* Shown when keyboard focus left the piano (e.g. the map was clicked) */
+#playable-piano-app .pp-body { position: relative; }
+#playable-piano-app .pp-focus-hint {
+  display: none;
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -10%);
+  z-index: 5; pointer-events: none;
+  padding: 6px 14px; border-radius: 6px;
+  background: rgba(0, 0, 0, 0.78); color: #f0d878; font-size: 0.85rem;
+  box-shadow: 0 0 0 1px #c9a227;
+}
+#playable-piano-app .pp-body.unfocused .pp-focus-hint { display: block; }
+
+/* ---------- Sheet music (parchment) ---------- */
+#playable-piano-app .pp-sheet { margin: 0 0 8px; }
+#playable-piano-app .pp-sheet[hidden] { display: none; }
+#playable-piano-app .pp-sheet-top, #playable-piano-app .pp-sheet-bottom {
+  display: flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 0.8rem;
+}
+#playable-piano-app .pp-sheet-top select { flex: 0 1 280px; height: 26px; font-size: 0.8rem; }
+#playable-piano-app .pp-sheet-top button, #playable-piano-app .pp-sheet-bottom button { width: auto; flex: 0 0 auto; padding: 1px 9px; font-size: 0.78rem; line-height: 22px; }
+#playable-piano-app .pp-sheet-top button[hidden] { display: none; }
+#playable-piano-app .pp-difficulty { margin-left: auto; padding: 1px 8px; border-radius: 10px; border: 1px solid #7a6440; color: #e8d6a8; font-size: 0.72rem; }
+#playable-piano-app .pp-paper {
+  position: relative; border-radius: 4px; padding: 12px 22px 14px;
+  background: linear-gradient(rgba(255,247,226,0.38), rgba(255,247,226,0.38)), #e6d0a4 url("../assets/parchment.jpg?v=2") center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px #8a6d3e, 0 2px 6px rgba(0,0,0,0.5);
+  color: #3a2810;
+}
+#playable-piano-app .pp-title {
+  text-align: center; font-family: "Modesto Condensed", "Signika", serif; font-size: 1.5rem; letter-spacing: .04em;
+  color: #4a3214; text-shadow: 0 1px 0 rgba(255,255,255,0.4); margin-bottom: 6px;
+  border-bottom: 1px solid rgba(90,60,20,0.35); padding-bottom: 4px;
+}
+#playable-piano-app .pp-line {
+  min-height: 150px; max-height: 42vh; overflow-y: auto; text-align: center; line-height: 2.3;
+  font-family: "Signika", "Segoe UI", sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: .03em;
+  padding: 4px 6px;
+}
+#playable-piano-app .pp-step { display: inline-block; min-width: 1.1em; margin: 0 5px; padding: 0 4px; border-radius: 4px; cursor: pointer; transition: background 80ms, color 80ms; }
+#playable-piano-app .pp-step:hover { background: rgba(120,80,30,0.15); }
+#playable-piano-app .pp-step.done { color: rgba(58,40,16,0.38); }
+#playable-piano-app .pp-step.current { background: #7a4a16; color: #fff3d6; box-shadow: 0 0 0 2px #c9a24a, 0 0 10px rgba(201,162,74,0.8); }
+#playable-piano-app .pp-bar { color: rgba(90,60,20,0.45); margin: 0 4px; }
+#playable-piano-app .pp-counter { min-width: 110px; text-align: center; color: #e8d6a8; }
+#playable-piano-app .pp-follow { margin-left: auto; display: flex; align-items: center; gap: 4px; color: #cdbb94; }
+/* key(s) of the current sheet step */
+#playable-piano-app .white.target { background: linear-gradient(#fff6d8 0%, #ffd77a 85%, #e8b84a 100%); box-shadow: inset 0 -6px 10px rgba(201,140,40,0.55); }
+#playable-piano-app .black.target { background: linear-gradient(#a8741e 0%, #6a4210 100%); box-shadow: 0 0 10px rgba(255,190,80,0.9); }
+/* black-key character (Shift): ink-red letter with a short black "key" bar on top; no box */
+#playable-piano-app .pp-black-char {
+  position: relative; display: inline-block; padding: 0 1px; margin: 0 1px;
+  color: #8e1b1b; font-weight: 800; text-shadow: 0 1px 0 rgba(255,240,210,0.5);
+}
+#playable-piano-app .pp-black-char::before {
+  content: ""; position: absolute; left: 50%; top: 0.5em; transform: translateX(-50%);
+  width: 0.62em; height: 0.16em; border-radius: 0 0 2px 2px; background: #1d140c; opacity: 0.85;
+}
+#playable-piano-app .pp-step.current .pp-black-char { color: #ffd9a0; }
+#playable-piano-app .pp-step.current .pp-black-char::before { background: #ffe9b8; }
+#playable-piano-app .pp-step.done .pp-black-char { color: rgba(142,27,27,0.4); }
+#playable-piano-app .pp-step.done .pp-black-char::before { opacity: 0.3; }
+
+/* ---------- Gallery ---------- */
+#playable-piano-gallery .pp-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; padding: 4px; }
+#playable-piano-gallery .pp-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; cursor: pointer;
+  border: 1px solid #4b4033; border-radius: 6px; background: rgba(0,0,0,0.25); transition: border-color 80ms, background 80ms;
+}
+#playable-piano-gallery .pp-card:hover { border-color: #c9a24a; background: rgba(201,162,74,0.12); }
+#playable-piano-gallery .pp-card img { width: 100%; height: 120px; object-fit: contain; border: none; }
+#playable-piano-gallery .pp-card .pp-card-name { font-weight: 600; text-align: center; }
+#playable-piano-gallery .pp-card .pp-card-size { font-size: 0.75rem; opacity: 0.7; }
+#playable-piano-gallery .pp-gallery-hint { margin: 2px 4px 8px; font-size: 0.82rem; opacity: 0.8; }
+
+/* Placement ghost that follows the cursor */
+.pp-ghost { position: fixed; z-index: 10000; pointer-events: none; opacity: 0.7; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 6px rgba(201,162,74,0.9)); }
+.pp-ghost-label { position: fixed; z-index: 10001; pointer-events: none; padding: 3px 10px; border-radius: 4px;
+  background: rgba(0,0,0,0.8); color: #f0d878; font-size: 0.8rem; transform: translate(-50%, 0); white-space: nowrap; }
+
+/* gallery: scrollable content, top bar, add/remove */
+#playable-piano-gallery .window-content { overflow-y: auto; }
+#playable-piano-gallery .pp-gallery-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+#playable-piano-gallery .pp-gallery-top .pp-gallery-hint { flex: 1; margin: 0; }
+#playable-piano-gallery .pp-gallery-top button { flex: 0 0 auto; width: auto; padding: 2px 10px; font-size: 0.8rem; }
+#playable-piano-gallery .pp-card { position: relative; }
+#playable-piano-gallery .pp-card-add { justify-content: center; min-height: 170px; border-style: dashed; opacity: 0.85; }
+#playable-piano-gallery .pp-card-add > i { font-size: 2.2rem; color: #c9a24a; }
+#playable-piano-gallery .pp-card-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; line-height: 20px;
+  font-size: 0.75rem; border-radius: 50%; z-index: 2; }
+#playable-piano-gallery .pp-card-del:hover { background: #8a2a2a; color: #fff; }
+
+/* Little keyboard icon under each piano (lives in #hud, so it pans and zooms with the map) */
+#pp-icons { position: absolute; left: 0; top: 0; pointer-events: none; }
+#pp-icons .pp-icon {
+  position: absolute; pointer-events: auto; cursor: pointer; display: flex; gap: 2%;
+  padding: 3%; box-sizing: border-box; border-radius: 12%;
+  background: linear-gradient(#3a2614, #1a0f06); border: 2px solid #c9a24a;
+  box-shadow: 0 0 10px rgba(201,162,74,0.6), 0 3px 6px rgba(0,0,0,0.6);
+  transform: rotate(var(--pp-rot, 0deg)); transform-origin: 50% 50%; transition: box-shadow 100ms, filter 100ms;
+  touch-action: none; user-select: none;
+}
+#pp-icons .pp-icon:hover { filter: brightness(1.15); box-shadow: 0 0 18px rgba(255,215,120,0.95), 0 3px 6px rgba(0,0,0,0.6); }
+#pp-icons .pp-icon .w { flex: 1; background: linear-gradient(#fff, #e6e0d0); border-radius: 0 0 3px 3px; }
+#pp-icons .pp-icon .b { position: absolute; top: 3%; width: 12%; height: 52%; background: #111; border-radius: 0 0 2px 2px; }
+#pp-icons .pp-icon.far { filter: grayscale(0.8) brightness(0.7); box-shadow: 0 3px 6px rgba(0,0,0,0.6); }
+#pp-icons .pp-icon.dragging { opacity: 0.8; cursor: grabbing; }
+
+/* Help */
+#playable-piano-app .pp-toolbar .pp-help-btn { margin-left: auto; }
+.playable-piano-help .pp-help h3 { margin: 10px 0 4px; border-bottom: 1px solid rgba(201,162,74,0.4); font-size: 1.05rem; }
+.playable-piano-help .pp-help table { width: 100%; border-collapse: collapse; margin: 0; }
+.playable-piano-help .pp-help td { padding: 4px 6px; vertical-align: top; border: none; }
+.playable-piano-help .pp-help .pp-help-k { white-space: nowrap; width: 1%; font-weight: 600; }
+.playable-piano-help .pp-help kbd { padding: 1px 6px; border: 1px solid #8a7a5a; border-bottom-width: 2px; border-radius: 4px; background: rgba(255,255,255,0.08); font-size: 0.85em; }
+.playable-piano-help .pp-help code { font-size: 1.05em; }
+.playable-piano-help .pp-help .pp-black-char { color: #d04a4a; font-weight: 800; }
+.playable-piano-help .pp-help-note { font-size: 0.85rem; opacity: 0.85; margin: 4px 0; }
+.playable-piano-help .pp-help ul { margin: 2px 0 4px 18px; padding: 0; }
+
+/* Autoplay */
+#playable-piano-app .pp-auto { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; }
+#playable-piano-app .pp-auto label { display: inline-flex; align-items: center; gap: 4px; color: #cdbb94; }
+#playable-piano-app .pp-auto input[type="range"] { width: 90px; }
+/* letters written together (oop) are shown close together, like on virtualpiano */
+#playable-piano-app .pp-step.tight { margin-right: -3px; }
+
+/* ---------- Aged brown theme for the piano window ---------- */
+#playable-piano-app {
+  --pp-wood-1: #3b2614; --pp-wood-2: #2a1a0d; --pp-gold: #c9a24a; --pp-ink: #f1dfb6;
+  border: 1px solid #6b4a24; box-shadow: 0 0 0 1px #1a0f06, 0 10px 30px rgba(0,0,0,0.7);
+}
+#playable-piano-app .window-header {
+  background: linear-gradient(rgba(40,24,10,0.55), rgba(40,24,10,0.55)), #4a3018 url("../assets/parchment.jpg?v=2") center / cover;
+  background-blend-mode: multiply; color: var(--pp-ink); border-bottom: 1px solid #6b4a24;
+}
+#playable-piano-app .window-content {
+  /* the parchment texture, darkened to old leather */
+  background: linear-gradient(rgba(36,20,8,0.78), rgba(28,15,6,0.86)), #3a2412 url("../assets/parchment.jpg?v=2") center / cover;
+  color: var(--pp-ink);
+}
+#playable-piano-app .pp-toolbar button,
+#playable-piano-app .pp-sheet-top button,
+#playable-piano-app .pp-sheet-bottom button {
+  background: linear-gradient(#5a3a1c, #3a2410); color: var(--pp-ink);
+  border: 1px solid #8a6634; box-shadow: inset 0 1px 0 rgba(255,220,160,0.15), 0 1px 2px rgba(0,0,0,0.5);
+}
+#playable-piano-app .pp-toolbar button:hover,
+#playable-piano-app .pp-sheet-top button:hover,
+#playable-piano-app .pp-sheet-bottom button:hover { background: linear-gradient(#6e4822, #462c12); border-color: var(--pp-gold); }
+#playable-piano-app .pp-sheet-top select {
+  background: #2e1c0c; color: var(--pp-ink); border: 1px solid #8a6634;
+}
+#playable-piano-app .pp-pedal { border-color: #7a5a30; color: #d8c49a; }
+#playable-piano-app .pp-difficulty { border-color: #8a6634; color: #e8d6a8; background: rgba(0,0,0,0.25); }
+#playable-piano-app .pp-counter, #playable-piano-app .pp-follow, #playable-piano-app .pp-auto label { color: #e2cfa2; }
+#playable-piano-app .pp-case {
+  background: linear-gradient(#24150a, #160c05); box-shadow: inset 0 0 0 1px #5a3c1c, inset 0 2px 8px rgba(0,0,0,0.7);
+}
+#playable-piano-app .pp-paper { box-shadow: inset 0 0 0 1px #6b4a24, 0 2px 8px rgba(0,0,0,0.6); }
+
+/* GM: visible sheets dialog */
+.playable-piano-visible h4 { margin: 8px 0 4px; border-bottom: 1px solid rgba(201,162,74,0.4); }
+.playable-piano-visible .pp-visible-list { display: flex; flex-direction: column; gap: 3px; max-height: 50vh; overflow-y: auto; }
+.playable-piano-visible .pp-visible-list label { display: flex; align-items: center; gap: 6px; }
+.playable-piano-visible .pp-visible-tools { display: flex; gap: 14px; margin: 4px 0; }
+.playable-piano-visible .pp-visible-tools a { cursor: pointer; }
+.playable-piano-visible .pp-visible-add { display: flex; align-items: center; gap: 6px; font-weight: 600; margin: 2px 0 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(201,162,74,0.4); }
+
+/* octave badge, MIDI button state */
+#playable-piano-app .pp-octave { flex: 0 0 auto; padding: 2px 10px; border: 1px solid #7a5a30; border-radius: 3px; font-size: 0.75rem; color: #d8c49a; opacity: 0.6; }
+#playable-piano-app .pp-octave.on { opacity: 1; border-color: var(--pp-gold, #c9a227); color: #f0d878; box-shadow: 0 0 6px rgba(201,162,39,0.5); }
+#playable-piano-app [data-action-pp="midi"].on { border-color: #4caf50; color: #b9f5bb; box-shadow: 0 0 6px rgba(76,175,80,0.6); }
+
+/* Advanced row */
+#playable-piano-app .pp-advanced { padding-top: 0; margin-top: -2px; }
+#playable-piano-app .pp-advanced[hidden] { display: none; }
+#playable-piano-app [data-action-pp="advanced"].on { border-color: var(--pp-gold, #c9a24a); }
+#playable-piano-app [data-action-pp="advanced"] .pp-caret { transition: transform 120ms; }
+#playable-piano-app [data-action-pp="advanced"].on .pp-caret { transform: rotate(180deg); }
+
+/* Record button while recording */
+#playable-piano-app [data-sheet="record"] i { color: #d84a4a; }
+#playable-piano-app [data-sheet="record"].recording { border-color: #d84a4a; color: #ffd0d0; animation: pp-rec 1s ease-in-out infinite; }
+@keyframes pp-rec { 50% { box-shadow: 0 0 10px rgba(216,74,74,0.9); } }
+
+/* Blank sheet */
+#playable-piano-app .pp-blank-hint { display: block; padding: 40px 10px; font-size: 1rem; font-weight: 400; font-style: italic; color: rgba(58,40,16,0.55); }
+#playable-piano-app .pp-sheet.blank .pp-difficulty, #playable-piano-app .pp-sheet.blank [data-sheet="auto"] { display: none; }

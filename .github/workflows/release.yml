@@ -1,0 +1,29 @@
+# Publishing a GitHub release (tag like v1.0.0) builds module.zip + module.json and attaches them to the release.
+# Foundry installs from: https://github.com/<owner>/<repo>/releases/latest/download/module.json
+name: Release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill version and URLs in module.json
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          REPO="https://github.com/${GITHUB_REPOSITORY}"
+          jq --arg v "$VERSION" --arg url "$REPO" \
+             --arg manifest "$REPO/releases/latest/download/module.json" \
+             --arg download "$REPO/releases/download/${GITHUB_REF_NAME}/module.zip" \
+             '.version=$v | .url=$url | .manifest=$manifest | .download=$download | .bugs=($url+"/issues")' \
+             module.json > module.tmp && mv module.tmp module.json
+      - name: Zip the module (local/ and repo files are left out)
+        run: zip -r module.zip module.json README.md LICENSE scripts styles lang samples tiles assets -x "local/*"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip

@@ -30,4 +30,4 @@ Hooks.on("playablePiano.notePlayed", ({ midi, user }) => { /* … */ });
   [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) by N. Brosowsky.
 - Built-in songs are public domain. Für Elise (WoO 59) and Rondo alla Turca (K. 331) are converted from public-domain MIDI files of the [Mutopia Project](https://www.mutopiaproject.org/).
 - Piano tile art: made for this module, released under the module license.
-- Sheet parchment texture (assets/parchment.jpg): procedurally generated for this module.
+- Sheet parchment texture: Foundry VTT's own core `ui/parchment.jpg` (not bundled with this module).

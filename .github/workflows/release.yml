@@ -21,7 +21,7 @@ jobs:
              '.version=$v | .url=$url | .manifest=$manifest | .download=$download | .bugs=($url+"/issues")' \
              module.json > module.tmp && mv module.tmp module.json
       - name: Zip the module (local/ and repo files are left out)
-        run: zip -r module.zip module.json README.md LICENSE scripts styles lang samples tiles assets -x "local/*"
+        run: zip -r module.zip module.json README.md LICENSE scripts styles lang samples tiles -x "local/*"
       - uses: softprops/action-gh-release@v2
         with:
           files: |

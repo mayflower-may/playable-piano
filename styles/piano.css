@@ -143,7 +143,7 @@
 #playable-piano-app .pp-difficulty { margin-left: auto; padding: 1px 8px; border-radius: 10px; border: 1px solid #7a6440; color: #e8d6a8; font-size: 0.72rem; }
 #playable-piano-app .pp-paper {
   position: relative; border-radius: 4px; padding: 12px 22px 14px;
-  background: linear-gradient(rgba(255,247,226,0.38), rgba(255,247,226,0.38)), #e6d0a4 url("../assets/parchment.jpg?v=2") center / cover no-repeat;
+  background: linear-gradient(rgba(255,247,226,0.38), rgba(255,247,226,0.38)), #e6d0a4 url("../../../ui/parchment.jpg") center / cover no-repeat;
   box-shadow: inset 0 0 0 1px #8a6d3e, 0 2px 6px rgba(0,0,0,0.5);
   color: #3a2810;
 }
@@ -252,12 +252,12 @@
   border: 1px solid #6b4a24; box-shadow: 0 0 0 1px #1a0f06, 0 10px 30px rgba(0,0,0,0.7);
 }
 #playable-piano-app .window-header {
-  background: linear-gradient(rgba(40,24,10,0.55), rgba(40,24,10,0.55)), #4a3018 url("../assets/parchment.jpg?v=2") center / cover;
+  background: linear-gradient(rgba(40,24,10,0.55), rgba(40,24,10,0.55)), #4a3018 url("../../../ui/parchment.jpg") center / cover;
   background-blend-mode: multiply; color: var(--pp-ink); border-bottom: 1px solid #6b4a24;
 }
 #playable-piano-app .window-content {
   /* the parchment texture, darkened to old leather */
-  background: linear-gradient(rgba(36,20,8,0.78), rgba(28,15,6,0.86)), #3a2412 url("../assets/parchment.jpg?v=2") center / cover;
+  background: linear-gradient(rgba(36,20,8,0.78), rgba(28,15,6,0.86)), #3a2412 url("../../../ui/parchment.jpg") center / cover;
   color: var(--pp-ink);
 }
 #playable-piano-app .pp-toolbar button,
